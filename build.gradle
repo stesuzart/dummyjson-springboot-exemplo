@@ -1,0 +1,35 @@
+plugins {
+    id 'java'
+    id 'org.springframework.boot' version '3.3.5'
+    id 'io.spring.dependency-management' version '1.1.6'
+}
+
+group = 'br.com.aula'
+version = '1.0.0'
+description = 'Projeto exemplo Spring Boot consumindo DummyJSON - Por SteSuzart'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    // Spring Web -> permite criar controllers REST e usar RestTemplate
+    implementation 'org.springframework.boot:spring-boot-starter-web'
+
+    // Lombok -> reduz código repetitivo como getters, setters e construtores
+    compileOnly 'org.projectlombok:lombok'
+    annotationProcessor 'org.projectlombok:lombok'
+
+    // Testes padrão do Spring Boot
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+}
+
+tasks.named('test') {
+    useJUnitPlatform()
+}
